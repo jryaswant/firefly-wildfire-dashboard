@@ -68,12 +68,14 @@ Design choices for non-technical readers:
 
 ## My role
 
-- Built the **Environmental Analysis** page and ran the weather-vs-fire **correlation analysis**.
-- Set the dashboard's **design system** (colour per variable, intensity bands).
+The four of us shared the work equally. My main contributions:
+
+- **Led a full design pass across the whole dashboard:** chart settings, layout and colours, including one colour per variable and the named intensity bands.
+- Contributed to the **dashboard build** and the weather-vs-fire **correlation analysis**.
 - **Validated the star schema** against the processed source files before the build.
 - **Meeting coordination and documentation:** organised meetings, kept minutes and the task tracker, and handled correspondence with academic and industry supervisors.
 
-Built with teammates **Akmal** (project coordination, dashboard design), **Parag** (data collection and preprocessing in Python) and **Chandana** (database architecture and SQLite build).
+Teammates: **Akmal** (project coordination, dashboard design), **Parag** (data collection and preprocessing in Python) and **Chandana** (database architecture and SQLite build).
 
 ## Limitations
 
