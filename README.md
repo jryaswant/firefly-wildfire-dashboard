@@ -1,6 +1,6 @@
 # FIREfly 2.0 – Wildfire & Environmental Monitoring Dashboard
 
-**Power BI · SQLite (star schema) · Python · DAX** | RMIT University industry research project, Jul–Oct 2026 | Team of 4
+**Power BI · SQLite (star schema) · Python · DAX** | RMIT University industry research project, Jul–Nov 2026 | Team of 4
 
 A proof-of-concept dashboard that helps government agencies and local villages in **Chiang Mai, Northern Thailand** see when and why forest fires happen. It brings satellite fire detections, daily weather and air-quality sensor readings together in one place, and it was designed for non-technical readers.
 
