@@ -33,11 +33,17 @@ The three sources had no shared key except a date. Joining them directly would c
 - **Dimensions:** `dim_date`, `dim_location`, `dim_sensor_node`
 - **Facts:** `fact_fire_detection`, `fact_fire_daily` (one row per day), `fact_weather_daily`, `fact_sensor_reading`
 
+![Database schema](images/database_schema.png)
+
+The finished database holds **238,103 records** that reconcile with no duplicates: daily hotspot counts sum exactly to the 26,844 retained detections, and there are no orphaned foreign keys.
+
 Every fact table links one-to-many to `dim_date`, so a single date slicer filters weather, fire and sensor data together. `dim_location` lets the partner add new regions (e.g. Vietnam, Laos) by adding a row instead of rebuilding the model.
 
 ## Key findings
 
 - **Humidity matters more than heat.** On log-transformed daily hotspot counts, relative humidity had **r = −0.88**, while temperature had only **+0.14**. The team had assumed temperature would be the main driver.
+- **It's not just the season.** The humidity link held within each season (dry −0.86, wet −0.77, Feb–Apr peak −0.80). It weakened with each day of lag (−0.88 → −0.70 at 7 days), so it's a same-day relationship, not an early warning.
+- **High-fire days are dry days.** On days with 50+ detections, mean humidity was **49%**, against **86%** on days with none. Temperature differed by less than 2 °C.
 - **Dry days carry almost all the fire.** Days below 50% humidity were only 79 of 731 days, yet they held **71.8% of all hotspots**. Days above 80% humidity held 2.4%.
 - **Fire is seasonal.** February–April accounted for about **89%** of detections, peaking in March in both years. Fire was detected on 395 of 731 days.
 
@@ -45,7 +51,7 @@ Analysis workbooks: [`analysis/`](analysis/)
 
 ## Data quality catches
 
-- **Satellite mix-up avoided.** Mixing MODIS and VIIRS detections would have shown a false "rise" in fire activity, because VIIRS sees smaller fires at higher resolution. The dataset was kept to VIIRS only, so the trends compare like with like.
+- **Satellite mix-up avoided.** VIIRS (375 m) sees smaller fires than the older MODIS sensor. Combining MODIS-era and VIIRS-era records would make the sensor upgrade look like a "rise" in fires. The project used VIIRS-only data for 2024–25, so trends compare like with like.
 - **Suspicious wind data flagged.** NASA POWER wind speed stayed between 0.00 and 0.50 m/s for two years, which is implausibly low for the region. It was left out of the conclusions until the units could be confirmed.
 
 ## The dashboard
@@ -65,9 +71,9 @@ Design choices for non-technical readers:
 - Built the **Environmental Analysis** page and ran the weather-vs-fire **correlation analysis**.
 - Set the dashboard's **design system** (colour per variable, intensity bands).
 - **Validated the star schema** against the processed source files before the build.
-- **Coordination lead and secretary:** ran team meetings, kept minutes and a task tracker, and handled all communication with academic and industry supervisors.
+- **Meeting coordination and documentation:** organised meetings, kept minutes and the task tracker, and handled correspondence with academic and industry supervisors.
 
-Built with teammates Akmal (project lead), Parag (coding lead) and Chandana (visualisation lead).
+Built with teammates **Akmal** (project coordination, dashboard design), **Parag** (data collection and preprocessing in Python) and **Chandana** (database architecture and SQLite build).
 
 ## Limitations
 
