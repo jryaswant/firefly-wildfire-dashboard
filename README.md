@@ -70,8 +70,8 @@ Design choices for non-technical readers:
 
 The four of us shared the work equally. My main contributions:
 
-- **Led a full design pass across the whole dashboard:** chart settings, layout and colours, including one colour per variable and the named intensity bands.
-- **Led the build of the Analysis page** with teammates, and contributed to the weather-vs-fire **correlation analysis**.
+- **Made design changes across the whole dashboard:** chart settings, layout and colours, including one colour per variable and the named intensity bands.
+- **Worked with teammates on the Analysis page**, and contributed to the weather-vs-fire **correlation analysis**.
 - **Validated the star schema** against the processed source files before the build.
 - **Meeting coordination and documentation:** organised meetings, kept minutes and the task tracker, and handled correspondence with academic and industry supervisors.
 
